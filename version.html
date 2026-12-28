@@ -3,396 +3,117 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>バージョン情報 | PlayPocket</title>
-  <meta name="description" content="PlayPocketのバージョン情報と更新履歴。最新アップデートや追加機能を確認できます。">
+  <title>更新履歴 | PlayPocket</title>
+  <meta name="description" content="PlayPocketの最新バージョンと主な更新内容を紹介します。">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#0a0a0a">
-
-  <meta property="og:title" content="バージョン情報 | PlayPocket">
-  <meta property="og:description" content="PlayPocketのバージョン情報と更新履歴">
+  <meta name="theme-color" content="#f5f6f2">
+  <meta property="og:title" content="更新履歴 | PlayPocket">
+  <meta property="og:description" content="PlayPocketの更新内容">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://playpocket.f5.si/version.html">
   <meta property="og:image" content="https://playpocket.f5.si/icon.png">
-
   <link rel="canonical" href="https://playpocket.f5.si/version.html">
   <link rel="stylesheet" href="style.css">
   <link rel="icon" href="icon.png">
+  <script src="script.js" defer></script>
 </head>
 <body>
-
 <header class="navbar">
-  <div class="nav-left">
-    <div class="logo">PlayPocket</div>
-    <span class="brand-badge">Offline Music Player</span>
+  <div class="nav-shell">
+    <a class="logo" href="index.html">PlayPocket</a>
+    <nav class="nav-links" aria-label="メインナビゲーション">
+      <a href="index.html">ホーム</a>
+      <a href="features.html">機能</a>
+      <a href="version.html">更新履歴</a>
+      <a href="about.html">概要</a>
+    </nav>
+    <a href="download.html" class="nav-download">ダウンロード</a>
   </div>
-
-  <nav class="nav-links" aria-label="メインナビゲーション">
-    <a href="index.html">ホーム</a>
-    <a href="about.html">概要</a>
-    <a href="features.html">機能</a>
-    <a href="version.html">バージョン</a>
-    <a href="download.html">ダウンロード</a>
-    <a href="tos.html">利用規約</a>
-    <a href="privacy.html">プライバシー</a>
-  </nav>
 </header>
-
 <main>
-  <header class="hero">
-    <div class="hero-content">
-      <p class="eyebrow fade-in">Version</p>
-      <h1 class="fade-in delay">バージョン情報</h1>
-      <p class="hero-text fade-in delay2">最新バージョンと更新履歴をまとめています。</p>
+  <header class="page-hero">
+    <div class="section-inner">
+      <h1>更新履歴</h1>
+      <p>最新バージョンと主な変更点を掲載しています。</p>
     </div>
   </header>
 
-  <section class="section version">
-    <div class="section-inner">
-      <h2>最新バージョン</h2>
-      <div class="version-box">
-        <span class="version-number">v1.5.0</span>
-        <p>設定項目の追加</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section changelog">
-    <div class="section-inner">
-      <h2>更新履歴</h2>
-
-      <div class="changelog-box latest">
-        <h3>v1.5.0 <span class="changelog-tag">最新</span></h3>
-        <ul>
-          <li>設定項目を追加し、再生・表示・システム面をより細かくカスタマイズ可能に</li>
-        </ul>
-        <h3>再生</h3>
-        <ul>
-          <li>「音質の自動調節」を追加。ネットワークの帯域幅が低いときに自動で音質を調整</li>
-          <li>「曲をクロスフェードする」を追加。曲の終わりと次の曲の始まりを重ねてなめらかに切り替え（長さは1〜10秒で調整可能）</li>
-          <li>「ギャップレス再生」「シームレスな再生」を追加。次の曲をあらかじめ読み込み、曲間の無音や待ち時間をできる限りなくす</li>
-          <li>「音量の均一化」を追加。曲ごとの音量を分析し、聞こえる音量差が少なくなるように自動調整（分析結果は端末内に保存され、次回以降は再分析しない）</li>
-          <li>「モノラルオーディオ」を追加。左右のスピーカーで同じ音声を再生</li>
-        </ul>
-        <h3>表示</h3>
-        <ul>
-          <li>「ビデオを表示」を追加。オフにすると映像を表示せず、音声のみを再生</li>
-          <li>「縮小版のUIを使う」を追加。ボタンをアイコン中心の小さな表示にし、画面を広く使える</li>
-        </ul>
-        <h3>システム</h3>
-        <ul>
-          <li>「タスクバーのアイコンで再生を操作」を追加。再生中にタスクバーのアプリアイコンにマウスを合わせると、前へ・一時停止・次への操作を表示（最小化中も有効、Windowsのみ）</li>
-        </ul>
-        <h3>ダウンロード</h3>
-        <ul>
-          <li>Windows : PlayPocket-Installer-1.5.0-Windows.exe</li>
-          <li>Android : PlayPocket-Installer-1.5.0-Android.apk</li>
-        </ul>
-        <h3>インストール方法</h3>
-        <ul>
-          <li>Windows: PlayPocket-Installer-1.5.0-Windows.exe をダウンロード</li>
-          <li>ファイルを実行</li>
-          <li>画面の指示に従ってインストール</li>
-          <li>Android: PlayPocket-Installer-1.5.0-Android.apk をダウンロード</li>
-          <li>ファイルを実行</li>
-          <li>画面の指示に従ってインストール</li>
-        </ul>
-        <h3>注意</h3>
-        <ul>
-          <li>Windows SmartScreen によって警告が表示される場合があります</li>
-          <li>「詳細情報」→「実行」をクリックしてください</li>
-          <li>v1.4.0 以前から手動で配置している場合、未管理フォルダは安全のため自動更新・アンインストールの対象外です</li>
-          <li>空のフォルダを指定して再インストールしてください</li>
-        </ul>
-        <h3>今後の予定</h3>
-        <ul>
-          <li>セキュリティ監査の継続</li>
-          <li>UI/UX のさらなる改善</li>
-          <li>インストール・更新フローの改善</li>
-        </ul>
-        <h3>フィードバック</h3>
-        <ul>
-          <li>バグ報告や要望は Issues にお願いします</li>
-        </ul>
-        <h3>Full Changelog</h3>
-        <ul>
-          <li>https://github.com/Play-Pocket/PlayPocket/compare/v1.4.2...v1.5.0</li>
-        </ul>
+  <section class="section">
+    <div class="section-inner narrow-content">
+      <div class="version-heading">
+        <div>
+          <span>最新バージョン</span>
+          <h2 id="latestVersion">v1.5.3</h2>
+        </div>
+        <a href="https://github.com/Play-Pocket/PlayPocket/releases/latest" target="_blank" rel="noopener noreferrer" class="text-link">リリースページを見る</a>
       </div>
 
-      <div class="changelog-box" style="margin-top:18px;">
-        <h3>v1.4.2</h3>
-        <ul>
-          <li>起動の高速化と細かな不具合修正を行った小規模アップデート</li>
-        </ul>
-        <h3>起動の高速化</h3>
-        <ul>
-          <li>起動時にライブラリ内の全動画（動画データ本体を含む）を一括で読み込んでいた処理を廃止し、現在のプレイリストに必要な分だけを読み込むよう変更（動画を多く登録している環境ほど起動が速くなる）</li>
-          <li>「起動時に前回の状態を復元」が有効な場合、プレイリスト一覧・トラック一覧・合計時間の表示が起動のたびに二重に描画されていた無駄を解消</li>
-          <li>トラック一覧の合計再生時間の計算で、同じ動画情報を毎回データベースへ問い合わせていた処理を、直前に読み込んだキャッシュを再利用するよう変更</li>
-          <li>トラック一覧の再描画時、未読み込みの動画情報をまとめて並行取得するよう変更し、読み込み待ちの時間を短縮</li>
-          <li>アプリメニューの初期化タイミングを見直し、ウィンドウが表示されるまでの経路を短縮</li>
-          <li>Discord Rich Presence への接続開始をメインウィンドウの表示後に回すよう変更し、起動直後の処理の混雑を軽減</li>
-        </ul>
-        <h3>不具合修正</h3>
-        <ul>
-          <li>動画の読み込みに失敗した場合に、まれに再生準備が完了しないまま止まってしまうことがある問題を修正</li>
-          <li>動画を連続して切り替えた際に、内部のイベント監視が解除されずに少しずつ増えていく問題を修正</li>
-        </ul>
-        <h3>UI/UX の改善</h3>
-        <ul>
-          <li>右側のトラック一覧（動画リスト）のスクロールバーを、左側のプレイリスト欄と同じ見た目・挙動の細いスクロールバーに統一</li>
-          <li>プレイリスト欄・トラック一覧の項目に、選択時のなめらかな色の変化を追加</li>
-        </ul>
-        <h3>その他</h3>
-        <ul>
-          <li>アプリ内表示のバージョン表記を 1.4.2 に更新</li>
-          <li>README のダウンロードファイル名の表記を最新バージョンに更新</li>
-        </ul>
-      </div>
+      <h2>v1.5.3 の更新内容</h2>
+      <p>リピート再生、スリープタイマー、トラック一覧の検索・並べ替え、音声ファイル再生に対応しました。Windows版とAndroid版の共通バージョンです。</p>
 
-      <div class="changelog-box" style="margin-top:18px;">
-        <h3>v1.4.1</h3>
-        <ul>
-          <li>アプリ本体とインストーラーの安全性・安定性を改善</li>
-        </ul>
-        <h3>セキュリティ修正</h3>
-        <ul>
-          <li>Electron を ^41.7.1 → ^41.10.3 に更新</li>
-          <li>IPC 通信の送信元検証を追加</li>
-          <li>外部サイトへの遷移・ポップアップ生成を制限</li>
-          <li>Content Security Policy（CSP）を強化</li>
-          <li>不要なファイル操作 API を削除</li>
-          <li>アプリが要求できる権限を最小限に制限</li>
-        </ul>
-        <h3>バグ修正</h3>
-        <ul>
-          <li>「インストール先を開く」ボタンが動作しない問題を修正</li>
-          <li>インストーラーが任意の既存フォルダを削除できる可能性があった問題を修正</li>
-          <li>更新失敗時に既存インストールを復元できるようステージング方式へ変更</li>
-          <li>存在しない assets・release フォルダを含めようとする設定を削除</li>
-          <li>不要なネイティブ依存関係を製品版パッケージから除外</li>
-        </ul>
-        <h3>依存関係</h3>
-        <ul>
-          <li>Electron を ^41.7.1 → ^41.10.3 に更新</li>
-          <li>依存関係のセキュリティ監査を実施</li>
-          <li>npm audit：脆弱性 0 件</li>
-        </ul>
-        <h3>ダウンロード</h3>
-        <ul>
-          <li>Windows : PlayPocket-Installer-1.4.1-Windows.exe</li>
-          <li>Android : PlayPocket-Installer-1.4.1-Android.apk</li>
-        </ul>
-        <h3>インストール方法</h3>
-        <ul>
-          <li>Windows: PlayPocket-Installer-1.4.1-Windows.exe をダウンロード</li>
-          <li>ファイルを実行</li>
-          <li>画面の指示に従ってインストール</li>
-          <li>Android: PlayPocket-Installer-1.4.1-Android.apk をダウンロード</li>
-          <li>ファイルを実行</li>
-          <li>画面の指示に従ってインストール</li>
-        </ul>
-        <h3>注意</h3>
-        <ul>
-          <li>Windows SmartScreen によって警告が表示される場合があります</li>
-          <li>「詳細情報」→「実行」をクリックしてください</li>
-          <li>v1.4.0 以前から手動で配置している場合、未管理フォルダは安全のため自動更新・アンインストールの対象外です</li>
-          <li>空のフォルダを指定して再インストールしてください</li>
-        </ul>
-        <h3>今後の予定</h3>
-        <ul>
-          <li>セキュリティ監査の継続</li>
-          <li>UI/UX のさらなる改善</li>
-          <li>インストール・更新フローの改善</li>
-        </ul>
-        <h3>フィードバック</h3>
-        <ul>
-          <li>バグ報告や要望は Issues にお願いします</li>
-        </ul>
-        <h3>Full Changelog</h3>
-        <ul>
-          <li>https://github.com/Play-Pocket/PlayPocket/compare/v1.3.2...v1.4.1</li>
-        </ul>
-      </div>
-
-      <div class="changelog-box" style="margin-top:18px;">
-        <h3>v1.4.0</h3>
-        <ul>
-          <li>バグの修正とプレイリスト共有機能を追加</li>
-          <li>インストーラーのUIを更新し、見やすく改善</li>
-        </ul>
-      </div>
-
-      <div class="changelog-box" style="margin-top:18px;">
-        <h3>v1.3.2</h3>
-        <ul>
-          <li>インストーラー機能の改善アップデート</li>
-        </ul>
-        <h3>バグ修正</h3>
-        <ul>
-          <li>アイコンが表示されないバグを修正（パス文字列を file:// URL に変換するよう修正）</li>
-          <li>最新ファイルの検出が誤る場合があったバグを修正（バージョン番号同士を正しく比較するよう修正）</li>
-          <li>アップデート判定が常に「最新です」と表示されてしまうバグを修正</li>
-          <li>アンインストールをキャンセルした際にログが表示されない問題を修正</li>
-        </ul>
-        <h3>機能追加</h3>
-        <ul>
-          <li>インストール・修復・アップデート・アンインストール処理の進行状況をリアルタイムでログ表示する機能を追加</li>
-        </ul>
-        <h3>その他</h3>
-        <ul>
-          <li>使用ライブラリ（Electron）を最新版へ更新</li>
-        </ul>
-      </div>
-
-      <div class="changelog-box" style="margin-top:18px;">
-        <h3>v1.3.1</h3>
-        <ul>
-          <li>セキュリティ・安定性修正アップデート（Windows / Android）</li>
-          <li>設定項目を追加</li>
-          <li>Windows / Android の両プラットフォームで脆弱性・バグを修正</li>
-        </ul>
-        <h3>セキュリティ修正</h3>
-        <ul>
-          <li>Windows: シングルインスタンスロックを追加</li>
-          <li>Windows: write-file IPC の型チェックを強化</li>
-          <li>Android: openExternal の不正URL対策と resolveActivity チェックを追加</li>
-        </ul>
-        <h3>バグ修正</h3>
-        <ul>
-          <li>プレイリスト名変更処理のクラッシュ修正</li>
-          <li>動画Blobのストレージリーク修正</li>
-          <li>音量コントロール重複生成の修正</li>
-          <li>ページ破棄後のセッション保存タイマー修正</li>
-          <li>play() 失敗時のエラー処理修正</li>
-          <li>Discord RPC 再接続まわりの修正</li>
-          <li>Android のライフサイクル・戻るボタン・画面回転・ダークテーマ表示の修正</li>
-        </ul>
-        <h3>機能追加</h3>
-        <ul>
-          <li>音質選択、Discord RPC、スタートアップ、最前面表示、トレイ常駐などの設定を追加</li>
-          <li>Android で使用できない設定項目は無効化</li>
-        </ul>
-      </div>
-
-      <div class="changelog-box" style="margin-top:18px;">
-        <h3>v1.2.1</h3>
-        <ul>
-          <li>小規模アップデート</li>
-        </ul>
-      </div>
-
-      <div class="changelog-box" style="margin-top:18px;">
-        <h3>v1.2.0</h3>
-        <ul>
-          <li>IPC通信の堅牢性向上</li>
-          <li>CSPポリシーの最適化</li>
-          <li>sandbox環境の安定化</li>
-        </ul>
-      </div>
-
-      <div class="changelog-box" style="margin-top:18px;">
-        <h3>v1.1.0</h3>
-        <ul>
-          <li>インポート処理の安全性を向上</li>
-          <li>入力データの検証を強化</li>
-          <li>Blob処理とメモリ管理を改善</li>
-          <li>Android版UIを調整</li>
-        </ul>
-      </div>
-
-      <div class="changelog-box" style="margin-top:18px;">
-        <h3>v1.0.2</h3>
-        <ul>
-          <li>Discord RPC送信を追加</li>
-          <li>Android版のサイドバーUIを改善</li>
-          <li>軽量化と表示調整</li>
-        </ul>
-      </div>
-
-      <div class="changelog-box" style="margin-top:18px;">
-        <h3>v1.0.1</h3>
-        <ul>
-          <li>AndroidOSへの対応</li>
-        </ul>
-      </div>
-
-      <div class="changelog-box" style="margin-top:18px;">
-        <h3>v1.0.0</h3>
-        <ul>
-          <li>PlayPocket 初回リリース</li>
-          <li>オフライン再生機能</li>
-          <li>プレイリスト管理機能</li>
-          <li>軽量・高速動作</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="section details">
-    <div class="section-inner">
-      <h2>今後のアップデート予定</h2>
-      <ul class="feature-list">
-        <li>UIのさらなる改善</li>
-        <li>対応フォーマットの拡張</li>
-        <li>検索機能の強化</li>
-        <li>テーマ機能（ダーク/ライト）</li>
+      <h3>再生</h3>
+      <ul class="release-list">
+        <li>リピート再生を追加。オフ、全曲、1曲を切り替えられます。</li>
+        <li>スリープタイマーを追加。指定時間後、または現在のトラック終了時に再生を停止します。</li>
+        <li>MP3、M4A、AAC、FLAC、OGG、WAVなどの音声ファイルに対応しました。</li>
+        <li>再生・一時停止・リピートなどの操作を画面上に表示するOSDを追加しました。</li>
       </ul>
-    </div>
-  </section>
 
-  <section class="section download">
-    <div class="section-inner">
-      <h2>ダウンロード</h2>
-      <p class="section-lead">最新バージョンはダウンロードページから入手できます。</p>
-      <a href="download.html" class="btn btn-primary big">ダウンロードページへ</a>
+      <h3>ライブラリ</h3>
+      <ul class="release-list">
+        <li>トラック一覧に検索機能を追加しました。</li>
+        <li>名前、再生時間、ファイルサイズによる並べ替えに対応しました。</li>
+        <li>ファイルをドラッグした際、追加できることを示す表示を追加しました。</li>
+        <li>Windows版にキーボードショートカットを追加しました。</li>
+      </ul>
+
+      <h3>インストーラー</h3>
+      <ul class="release-list">
+        <li>ダウンロード速度と残り時間を表示し、ダウンロードをキャンセルできるようになりました。</li>
+        <li>インストール・更新前に空き容量を確認するようにしました。</li>
+        <li>最新バージョンと現在のバージョンを確認できるようになりました。</li>
+      </ul>
+
+      <h3>修正</h3>
+      <ul class="release-list">
+        <li>Windows版の動画変換、再生中のプレイリスト削除、キャッシュ削除に関する問題を修正しました。</li>
+        <li>Windows版・Android版で、一部の動画の変換に失敗する問題を修正しました。</li>
+        <li>Android版の一時ファイルが残り続ける問題を修正しました。</li>
+        <li>インストーラーのダウンロード・アンインストールに関する問題を修正しました。</li>
+      </ul>
+
+      <p class="release-note">過去のリリース内容はGitHubで確認できます。</p>
+      <a href="https://github.com/Play-Pocket/PlayPocket/releases" target="_blank" rel="noopener noreferrer" class="text-link">すべてのリリースを見る</a>
     </div>
   </section>
 </main>
-
 <footer class="site-footer">
   <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="logo" href="index.html">PlayPocket</a>
+      <p>Windows / Android</p>
+    </div>
     <div class="footer-col">
-      <h3>このアプリについて</h3>
+      <h3>アプリ</h3>
       <a href="about.html">概要</a>
       <a href="features.html">機能</a>
-      <a href="version.html">バージョン</a>
+      <a href="version.html">更新履歴</a>
       <a href="download.html">ダウンロード</a>
     </div>
-
     <div class="footer-col">
       <h3>サポート</h3>
       <a href="tos.html">利用規約</a>
       <a href="privacy.html">プライバシーポリシー</a>
-      <a href="download.html">ダウンロード</a>
+      <a href="https://github.com/Play-Pocket/PlayPocket/issues" target="_blank" rel="noopener noreferrer">お問い合わせ</a>
     </div>
-
     <div class="footer-col">
       <h3>SNS</h3>
-
-      <a class="social-link" href="https://x.com/Takkunlego0916" target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.9-6.1L6.5 22H3.4l7.3-8.4L1 2h6.3l4.4 5.5L18.9 2Z"/></svg>
-        X
-      </a>
-
-      <a class="social-link" href="https://www.youtube.com/@Takkunlego0916" target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.5a3 3 0 0 0-2.1-2.1C19 5 12 5 12 5s-7 0-8.9.4A3 3 0 0 0 1 7.5 31.3 31.3 31.3 0 0 0 1 12a31.3 31.3 0 0 0 .4 4.5 3 3 0 0 0 2.1 2.1C5.9 19 12 19 12 19s7 0 8.9-.4a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 23 12Z"/></svg>
-        YouTube
-      </a>
-
-      <a class="social-link" href="https://www.tiktok.com/@takkunlego0916" target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.7 3c.5 2.9 2.3 4.7 5 5v3.1c-1.8.1-3.5-.4-5-1.4V15c0 4-3.2 7-7.2 7-3.8 0-6.8-3-6.8-6.7 0-3.9 3.1-6.9 7.2-6.9.5 0 1 .1 1.4.1v3.3c-.4-.1-.9-.2-1.4-.2-2.1 0-3.8 1.6-3.8 3.7 0 2 1.7 3.5 3.9 3.5 2.4 0 4-1.6 4-4.2V3Z"/></svg>
-        TikTok
-      </a>
-
-      <a class="social-link" href="https://www.instagram.com/takkunmcjp" target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Z"/></svg>
-        Instagram
-      </a>
+      <a href="https://x.com/Takkunlego0916" target="_blank" rel="noopener noreferrer">X</a>
+      <a href="https://www.youtube.com/@Takkunlego0916" target="_blank" rel="noopener noreferrer">YouTube</a>
+      <a href="https://www.tiktok.com/@takkunlego0916" target="_blank" rel="noopener noreferrer">TikTok</a>
+      <a href="https://www.instagram.com/takkunmcjp" target="_blank" rel="noopener noreferrer">Instagram</a>
     </div>
   </div>
 </footer>
-
 </body>
 </html>
