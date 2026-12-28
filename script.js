@@ -1,17 +1,9 @@
 const repo = "Play-Pocket/PlayPocket";
-const releaseApiUrl = `https://api.github.com/repos/${repo}/releases/latest`;
-
-const CACHE_KEY = "playpocket_release_cache_v1";
+const releaseApiUrl = "https://api.github.com/repos/" + repo + "/releases/latest";
+const CACHE_KEY = "playpocket_release_cache_v2";
 const CACHE_TTL_MS = 60 * 60 * 1000;
-const COUNT_CACHE_KEY = "playpocket_download_count_cache_v1";
-const COUNT_TTL_MS = 60 * 60 * 1000;
 
 let releaseData = null;
-
-function setText(id, value) {
-  const el = document.getElementById(id);
-  if (el) el.textContent = value;
-}
 
 function getCachedJson(key, ttlMs) {
   try {
@@ -30,13 +22,7 @@ function getCachedJson(key, ttlMs) {
 
 function setCachedJson(key, value) {
   try {
-    localStorage.setItem(
-      key,
-      JSON.stringify({
-        time: Date.now(),
-        value,
-      })
-    );
+    localStorage.setItem(key, JSON.stringify({ time: Date.now(), value }));
   } catch {
   }
 }
@@ -51,29 +37,14 @@ function detectOS() {
 
 function normalizeReleaseData(data) {
   const assets = Array.isArray(data?.assets) ? data.assets : [];
-  const tagName = typeof data?.tag_name === "string" && data.tag_name.trim()
-    ? data.tag_name.trim()
-    : "v1.5.0";
-
-  const windowsAsset =
-    assets.find((a) => /windows|setup.*exe|\.exe$/i.test(String(a?.name || ""))) || null;
-
-  const androidAsset =
-    assets.find((a) => /android|\.apk$/i.test(String(a?.name || ""))) || null;
-
-  const downloadCount = assets.reduce((sum, asset) => {
-    const n = Number(asset?.download_count);
-    return sum + (Number.isFinite(n) ? n : 0);
-  }, 0);
+  const windowsAsset = assets.find((asset) => /(windows|\.exe$)/i.test(String(asset?.name || ""))) || null;
+  const androidAsset = assets.find((asset) => /(android|\.apk$)/i.test(String(asset?.name || ""))) || null;
 
   return {
-    tagName,
-    htmlUrl: typeof data?.html_url === "string" ? data.html_url : `https://github.com/${repo}/releases/latest`,
+    tagName: typeof data?.tag_name === "string" ? data.tag_name : "",
+    htmlUrl: typeof data?.html_url === "string" ? data.html_url : "https://github.com/" + repo + "/releases/latest",
     windowsUrl: typeof windowsAsset?.browser_download_url === "string" ? windowsAsset.browser_download_url : null,
-    androidUrl: typeof androidAsset?.browser_download_url === "string" ? androidAsset.browser_download_url : null,
-    downloadCount,
-    releaseName: typeof data?.name === "string" && data.name.trim() ? data.name.trim() : tagName,
-    body: typeof data?.body === "string" ? data.body : "",
+    androidUrl: typeof androidAsset?.browser_download_url === "string" ? androidAsset.browser_download_url : null
   };
 }
 
@@ -88,18 +59,16 @@ async function fetchLatestRelease() {
   const timeoutId = setTimeout(() => controller.abort(), 7000);
 
   try {
-    const res = await fetch(releaseApiUrl, {
-      headers: {
-        Accept: "application/vnd.github+json",
-      },
-      signal: controller.signal,
+    const response = await fetch(releaseApiUrl, {
+      headers: { Accept: "application/vnd.github+json" },
+      signal: controller.signal
     });
 
-    if (!res.ok) {
-      throw new Error(`GitHub API error: ${res.status}`);
+    if (!response.ok) {
+      throw new Error("GitHub API error: " + response.status);
     }
 
-    const data = normalizeReleaseData(await res.json());
+    const data = normalizeReleaseData(await response.json());
     setCachedJson(CACHE_KEY, data);
     releaseData = data;
     return data;
@@ -108,126 +77,70 @@ async function fetchLatestRelease() {
   }
 }
 
-async function fetchDownloads() {
-  const countEl = document.getElementById("count");
-  if (!countEl) return;
+function renderLatestVersion(release) {
+  if (!release?.tagName) return;
 
-  const cachedCount = getCachedJson(COUNT_CACHE_KEY, COUNT_TTL_MS);
-  if (Number.isFinite(cachedCount)) {
-    countEl.textContent = String(cachedCount);
-    return;
-  }
-
-  try {
-    const release = releaseData || await fetchLatestRelease();
-    const total = Number.isFinite(release?.downloadCount) ? release.downloadCount : 0;
-
-    countEl.textContent = String(total);
-    setCachedJson(COUNT_CACHE_KEY, total);
-  } catch (err) {
-    console.error(err);
-    countEl.textContent = "取得失敗";
-  }
+  const versionElements = document.querySelectorAll("#latestVersion");
+  versionElements.forEach((element) => {
+    element.textContent = release.tagName;
+  });
 }
 
 function setupDownloadButtons() {
-  const os = detectOS();
   const winBtn = document.getElementById("winBtn");
   const androidBtn = document.getElementById("androidBtn");
   const osText = document.getElementById("osText");
-  const isDownloadPage = document.body?.dataset?.page === "download";
 
   if (!winBtn || !androidBtn) return;
 
-  winBtn.style.display = "none";
-  androidBtn.style.display = "none";
+  const os = detectOS();
+  const androidPreferred = os === "Android";
 
-  if (isDownloadPage) {
-    if (os === "Windows") {
-      winBtn.style.display = "inline-flex";
-      setText("osText", "あなたのOS: Windows / Windows版がおすすめです");
-    } else if (os === "Android") {
-      androidBtn.style.display = "inline-flex";
-      setText("osText", "あなたのOS: Android / Android版がおすすめです");
-    } else {
-      winBtn.style.display = "inline-flex";
-      androidBtn.style.display = "inline-flex";
-      setText("osText", "OSを判別できませんでした（両方表示）");
-    }
-  } else {
-    winBtn.style.display = "inline-flex";
-    androidBtn.style.display = "inline-flex";
+  winBtn.hidden = false;
+  androidBtn.hidden = false;
 
-    if (os === "Windows") {
-      setText("osText", "あなたのOS: Windows / Windows版がおすすめです");
-    } else if (os === "Android") {
-      setText("osText", "あなたのOS: Android / Android版がおすすめです");
-    } else {
-      setText("osText", "OSを判別できませんでした（両方表示）");
-    }
+  winBtn.classList.toggle("btn-primary", !androidPreferred);
+  winBtn.classList.toggle("btn-secondary", androidPreferred);
+  androidBtn.classList.toggle("btn-primary", androidPreferred);
+  androidBtn.classList.toggle("btn-secondary", !androidPreferred);
+
+  if (osText) {
+    osText.textContent = os === "Other"
+      ? "お使いのOSを判別できませんでした。利用する版を選択してください。"
+      : os + "を使用中です。対応する版を先に表示しています。";
   }
-
-  if (osText) osText.hidden = false;
 }
 
-async function downloadWindows() {
+async function openDownload(platform) {
   try {
     const release = releaseData || await fetchLatestRelease();
-    const url = release?.windowsUrl;
-
-    if (url) {
-      window.location.href = url;
-      return;
-    }
-
-    window.location.href = `https://github.com/${repo}/releases/latest`;
+    const url = platform === "Windows" ? release?.windowsUrl : release?.androidUrl;
+    window.location.href = url || "https://github.com/" + repo + "/releases/latest";
   } catch {
-    window.location.href = `https://github.com/${repo}/releases/latest`;
+    window.location.href = "https://github.com/" + repo + "/releases/latest";
   }
 }
 
-async function downloadAndroid() {
-  try {
-    const release = releaseData || await fetchLatestRelease();
-    const url = release?.androidUrl;
-
-    if (url) {
-      window.location.href = url;
-      return;
-    }
-
-    window.location.href = `https://github.com/${repo}/releases/latest`;
-  } catch {
-    window.location.href = `https://github.com/${repo}/releases/latest`;
-  }
+function downloadWindows() {
+  return openDownload("Windows");
 }
 
-function setupReveal() {
-  const items = document.querySelectorAll(".reveal");
-
-  if (!("IntersectionObserver" in window)) {
-    items.forEach((el) => el.classList.add("show"));
-    return;
-  }
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("show");
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.15 }
-  );
-
-  items.forEach((el) => observer.observe(el));
+function downloadAndroid() {
+  return openDownload("Android");
 }
 
 document.addEventListener("DOMContentLoaded", async () => {
   setupDownloadButtons();
-  setupReveal();
-  await fetchLatestRelease();
-  await fetchDownloads();
+
+  const shouldLoadRelease = Boolean(document.getElementById("latestVersion")) ||
+    document.body?.dataset?.page === "download";
+
+  if (!shouldLoadRelease) return;
+
+  try {
+    const release = await fetchLatestRelease();
+    renderLatestVersion(release);
+  } catch (error) {
+    console.error("最新リリース情報を取得できませんでした。", error);
+  }
 });
